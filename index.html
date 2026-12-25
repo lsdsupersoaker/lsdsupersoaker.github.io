@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Alice Thornburgh · Listening Room</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #000;
+      color: #fff;
+      font-family: sans-serif;
+    }
+    iframe {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100%;
+      border: none;
+      z-index: 999;
+    }
+
+  </style>
+</head>
+<body>
+
+  <iframe title="Listening Room" allow="clipboard-write" id="roomFrame"></iframe>
+
+  <script>
+    const iframe = document.getElementById('roomFrame');
+    const urlParams = new URLSearchParams(window.location.search);
+    const playParam = urlParams.get('play');
+
+    if (playParam) {
+      const newParams = new URLSearchParams();
+      newParams.set('play', playParam);
+      iframe.src = `https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/public-room?${newParams.toString()}`;
+    } else {
+      iframe.src = 'https://alice-listening-room-7kv39.rifeazure4.chatgpt.site/public-room';
+    }
+  </script>
+</body>
+</html>
+
